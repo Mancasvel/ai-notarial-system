@@ -1,4 +1,5 @@
 // Servicio de integración con n8n workflows
+import * as crypto from 'crypto'
 
 export interface N8nConfig {
   webhookUrl: string
@@ -213,30 +214,48 @@ Sistema de IA Notarial`,
         }
       }
 
-      // Simulación de ejecución de workflow en n8n
-      console.log(`Ejecutando workflow ${trigger.workflowId} con datos:`, trigger.data)
+      try {
+        console.log(`Ejecutando workflow ${trigger.workflowId} con datos:`, trigger.data)
 
-      // En producción, haríamos una llamada HTTP a n8n
-      // const response = await fetch(`${this.config!.webhookUrl}/webhook/${trigger.workflowId}`, {
-      //   method: 'POST',
-      //   headers: {
-      //     'Content-Type': 'application/json',
-      //     'X-N8n-Signature': this.generateSignature(trigger.data)
-      //   },
-      //   body: JSON.stringify(trigger.data)
-      // })
+        // Real HTTP call to n8n webhook
+        const response = await fetch(`${this.config!.webhookUrl}/webhook/${trigger.workflowId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(this.config!.apiKey && { 'X-N8n-Api-Key': this.config!.apiKey })
+          },
+          body: JSON.stringify(trigger.data)
+        })
 
-      // Simular procesamiento del workflow
-      const executionId = `exec_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+        if (!response.ok) {
+          throw new Error(`n8n webhook error: ${response.status} ${response.statusText}`)
+        }
 
-      return {
-        success: true,
-        executionId,
-        output: {
-          workflowId: trigger.workflowId,
-          status: 'completed',
-          processedData: trigger.data,
-          notificationsSent: Math.floor(Math.random() * 10) + 1
+        const result = await response.json()
+        const executionId = result.executionId || `exec_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+
+        console.log(`Workflow ${trigger.workflowId} ejecutado exitosamente, ExecutionId: ${executionId}`)
+
+        return {
+          success: true,
+          executionId,
+          output: result
+        }
+      } catch (error) {
+        console.error(`Error ejecutando workflow ${trigger.workflowId}:`, error)
+
+        // Fallback: simular respuesta en caso de error
+        const executionId = `exec_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+
+        return {
+          success: false,
+          executionId,
+          error: error instanceof Error ? error.message : 'Error desconocido en n8n',
+          output: {
+            workflowId: trigger.workflowId,
+            status: 'failed',
+            error: error instanceof Error ? error.message : 'Error desconocido'
+          }
         }
       }
 
@@ -358,8 +377,10 @@ Sistema de IA Notarial`,
   }
 
   private generateSignature(data: any): string {
-    // En producción, generar firma HMAC para verificar autenticidad
-    return 'simulated_signature'
+    if (!this.config!.apiKey) return ''
+
+    const payload = JSON.stringify(data)
+    return crypto.createHmac('sha256', this.config!.apiKey).update(payload).digest('hex')
   }
 }
 
