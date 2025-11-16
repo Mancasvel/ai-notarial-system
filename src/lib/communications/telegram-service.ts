@@ -1,4 +1,5 @@
 // Servicio de comunicaciones con Telegram Bot API
+import TelegramBot from 'node-telegram-bot-api'
 
 export interface TelegramConfig {
   botToken: string
@@ -24,6 +25,7 @@ export interface TelegramUser {
 export class TelegramService {
   private static instance: TelegramService
   private config: TelegramConfig | null = null
+  private bot: TelegramBot | null = null
   private botInfo: any = null
 
   static getInstance(): TelegramService {
@@ -35,6 +37,13 @@ export class TelegramService {
 
   configure(config: TelegramConfig): void {
     this.config = config
+    // Initialize bot with polling (for development) or webhook (for production)
+    if (this.config.webhookUrl) {
+      this.bot = new TelegramBot(config.botToken, { webHook: { port: 443 } })
+      this.bot.setWebHook(`${config.webhookUrl}/telegram/webhook`)
+    } else {
+      this.bot = new TelegramBot(config.botToken, { polling: true })
+    }
   }
 
   isConfigured(): boolean {
@@ -46,7 +55,7 @@ export class TelegramService {
     messageId?: number
     error?: string
   }> {
-    if (!this.isConfigured()) {
+    if (!this.isConfigured() || !this.bot) {
       return {
         success: false,
         error: 'Telegram Bot no está configurado'
@@ -54,28 +63,21 @@ export class TelegramService {
     }
 
     try {
-      // Simulación de envío de mensaje Telegram
-      console.log(`Mensaje Telegram simulado a chat ${message.chatId}`)
-      console.log(`Texto: ${message.text}`)
+      const sentMessage = await this.bot.sendMessage(
+        message.chatId,
+        message.text,
+        {
+          parse_mode: message.parseMode,
+          reply_markup: message.replyMarkup,
+          disable_notification: message.disableNotification
+        }
+      )
 
-      // En producción, usaríamos la API real de Telegram
-      // const url = `https://api.telegram.org/bot${this.config!.botToken}/sendMessage`
-      // const response = await fetch(url, {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({
-      //     chat_id: message.chatId,
-      //     text: message.text,
-      //     parse_mode: message.parseMode,
-      //     reply_markup: message.replyMarkup,
-      //     disable_notification: message.disableNotification
-      //   })
-      // })
-      // const result = await response.json()
+      console.log(`Mensaje Telegram enviado a chat ${message.chatId}, MessageId: ${sentMessage.message_id}`)
 
       return {
         success: true,
-        messageId: Math.floor(Math.random() * 1000000)
+        messageId: sentMessage.message_id
       }
     } catch (error) {
       console.error('Error sending Telegram message:', error)
@@ -242,7 +244,7 @@ Por favor, llegue 10 minutos antes.
     first_name: string
     can_read_all_group_messages?: boolean
   } | null> {
-    if (!this.isConfigured()) {
+    if (!this.isConfigured() || !this.bot) {
       return null
     }
 
@@ -251,14 +253,15 @@ Por favor, llegue 10 minutos antes.
     }
 
     try {
-      // Simulación de obtención de info del bot
-      // En producción: GET https://api.telegram.org/bot{token}/getMe
+      const botInfo = await this.bot.getMe()
       this.botInfo = {
-        id: 123456789,
-        username: 'notaria_bot',
-        first_name: 'Asistente Notarial',
-        can_read_all_group_messages: false
+        id: botInfo.id,
+        username: botInfo.username,
+        first_name: botInfo.first_name,
+        can_read_all_group_messages: false // Not available in standard bot info
       }
+
+      console.log(`Bot info retrieved: ${this.botInfo.first_name} (@${this.botInfo.username})`)
 
       return this.botInfo
     } catch (error) {
@@ -272,7 +275,7 @@ Por favor, llegue 10 minutos antes.
     success: boolean
     error?: string
   }> {
-    if (!this.isConfigured()) {
+    if (!this.isConfigured() || !this.bot) {
       return {
         success: false,
         error: 'Telegram Bot no está configurado'
@@ -280,19 +283,12 @@ Por favor, llegue 10 minutos antes.
     }
 
     try {
-      // Simulación de configuración de webhook
+      await this.bot.setWebHook(url)
       console.log(`Webhook configurado: ${url}`)
-
-      // En producción:
-      // const webhookUrl = `https://api.telegram.org/bot${this.config!.botToken}/setWebhook`
-      // const response = await fetch(webhookUrl, {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify({ url })
-      // })
 
       return { success: true }
     } catch (error) {
+      console.error('Error setting webhook:', error)
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Error desconocido'
