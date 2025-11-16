@@ -1,4 +1,5 @@
 // Servicio de comunicaciones con Twilio (voz y SMS)
+import Twilio from 'twilio'
 
 export interface TwilioConfig {
   accountSid: string
@@ -56,22 +57,20 @@ export class TwilioService {
     }
 
     try {
-      // Simulación de llamada Twilio (sin librería real por ahora)
-      console.log(`Llamada de voz simulada a ${call.to}`)
-      console.log(`Mensaje: ${call.message}`)
+      const client = Twilio(this.config!.accountSid, this.config!.authToken)
 
-      // En producción, usaríamos la API real de Twilio
-      // const client = require('twilio')(this.config!.accountSid, this.config!.authToken)
-      // const twilioCall = await client.calls.create({
-      //   to: call.to,
-      //   from: call.from || this.config!.phoneNumber,
-      //   twiml: this.generateTwiml(call.message, call.ttsVoice, call.language),
-      //   statusCallback: call.callbackUrl
-      // })
+      const twilioCall = await client.calls.create({
+        to: call.to,
+        from: call.from || this.config!.phoneNumber,
+        twiml: this.generateTwiml(call.message, call.ttsVoice, call.language),
+        statusCallback: call.callbackUrl
+      })
+
+      console.log(`Llamada de voz realizada a ${call.to}, CallSid: ${twilioCall.sid}`)
 
       return {
         success: true,
-        callSid: `simulated_call_${Date.now()}`
+        callSid: twilioCall.sid
       }
     } catch (error) {
       console.error('Error making voice call:', error)
@@ -95,21 +94,19 @@ export class TwilioService {
     }
 
     try {
-      // Simulación de envío SMS
-      console.log(`SMS simulado a ${sms.to}`)
-      console.log(`Mensaje: ${sms.message}`)
+      const client = Twilio(this.config!.accountSid, this.config!.authToken)
 
-      // En producción:
-      // const client = require('twilio')(this.config!.accountSid, this.config!.authToken)
-      // const message = await client.messages.create({
-      //   to: sms.to,
-      //   from: sms.from || this.config!.phoneNumber,
-      //   body: sms.message
-      // })
+      const message = await client.messages.create({
+        to: sms.to,
+        from: sms.from || this.config!.phoneNumber,
+        body: sms.message
+      })
+
+      console.log(`SMS enviado a ${sms.to}, MessageSid: ${message.sid}`)
 
       return {
         success: true,
-        messageSid: `simulated_sms_${Date.now()}`
+        messageSid: message.sid
       }
     } catch (error) {
       console.error('Error sending SMS:', error)
@@ -144,14 +141,16 @@ export class TwilioService {
     }
 
     try {
-      // Simulación de consulta de estado
-      const status = Math.random() > 0.7 ? 'completed' : 'in-progress'
+      const client = Twilio(this.config!.accountSid, this.config!.authToken)
+
+      const call = await client.calls(callSid).fetch()
 
       return {
-        status,
-        duration: status === 'completed' ? Math.floor(Math.random() * 300) + 30 : undefined
+        status: call.status,
+        duration: call.duration ? parseInt(call.duration) : undefined
       }
     } catch (error) {
+      console.error('Error getting call status:', error)
       return {
         status: 'error',
         error: error instanceof Error ? error.message : 'Error desconocido'
