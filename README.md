@@ -1,460 +1,454 @@
-# 🏛️ Intelligent Notarial Management System with AI
+# 🏛️ Sistema Inteligente de Gestión Notarial con IA
 
-<div align="center">
-
-![Status](https://img.shields.io/badge/Status-100%25%20Production%20Ready-success?style=for-the-badge)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge)
-![License](https://img.shields.io/badge/License-Private-red?style=for-the-badge)
+![Status](https://img.shields.io/badge/Estado-100%25%20Listo%20para%20Producción-success?style=for-the-badge)
+![Version](https://img.shields.io/badge/Versión-1.0.0-blue?style=for-the-badge)
+![License](https://img.shields.io/badge/Licencia-Privada-red?style=for-the-badge)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=for-the-badge)
 
-**Complete intelligent notarial management system with advanced AI, implemented in 7 functional phases with all APIs fully integrated and production-ready.**
+**Sistema completo de gestión notarial inteligente con IA avanzada, implementado en 7 fases funcionales con todas las APIs completamente integradas y listo para producción.**
 
-[🚀 Demo](#-quick-demo) • [📖 Documentation](#-documentation) • [🛠️ Installation](#-installation) • [🔧 Configuration](#-configuration)
-
----
-
-<div align="center">
-
-## ⚠️ **IMPORTANT NOTICE**
-
-**This codebase is PRIVATE and PROPRIETARY.**
-
-**You may NOT use, copy, modify, or distribute this code without explicit permission from [@Mancasvel](https://github.com/Mancasvel).**
-
-**Unauthorized use is strictly prohibited and may result in legal consequences.**
-
-</div>
+[🚀 Demo](#-demo-rápido) • [📖 Documentación](#-documentación) • [🛠️ Instalación](#-instalación) • [🔧 Configuración](#-configuración)
 
 ---
 
-## 📋 Table of Contents
+## ⚠️ **AVISO IMPORTANTE**
 
-- [🎯 Main Features](#-main-features)
-- [🏗️ Architecture](#️-architecture)
-- [🛠️ Technologies](#️-technologies)
-- [📦 Installation](#-installation)
-- [🔧 Configuration](#-configuration)
-- [🚀 Quick Demo](#-quick-demo)
-- [📚 System Modules](#-system-modules)
-- [🔌 Available APIs](#-available-apis)
-- [👥 Test Users](#-test-users)
-- [📊 Dashboard and Monitoring](#-dashboard-and-monitoring)
-- [🚀 Deployment](#-deployment)
-- [🔧 Development](#-development)
-- [🐛 Troubleshooting](#-troubleshooting)
-- [📈 Performance](#-performance)
-- [🤝 Contributing](#-contributing)
-- [📄 License](#-license)
+**Este código es PRIVADO y PROPIETARIO.**
+
+**NO puede usar, copiar, modificar o distribuir este código sin permiso explícito de [@Mancasvel](https://github.com/Mancasvel).**
+
+**El uso no autorizado está estrictamente prohibido y puede resultar en consecuencias legales.**
 
 ---
 
-## 🎯 Main Features
+## 📋 Índice
 
-### 🤖 **Advanced Multi-Provider AI**
-- **OpenAI GPT-4** + **Anthropic Claude** with automatic fallback
-- Natural language processing in Spanish
-- Specialized notarial context
-- Model Context Protocol (MCP) for intelligent tools
-
-### 📚 **Intelligent Knowledge Base**
-- Semantic search with RAG (Retrieval-Augmented Generation)
-- Document processing: PDF, DOCX, MD, TXT
-- Vector-based similarity search (production-ready)
-- High-quality embeddings (text-embedding-3-large)
-
-### 👥 **People Locator**
-- Intelligent availability calendar
-- Advanced NLP for natural queries
-- Complete employee directory with roles and specialties
-- Real-time schedule updates
-
-### 📡 **Multi-Channel Communications**
-- **SMS & Voice**: Fully integrated Twilio API (production-ready)
-- **Email**: Fully integrated SendGrid API with templates
-- **Telegram**: Complete Bot API integration with webhooks
-- **n8n**: Real HTTP workflow integration with authentication
-
-### ✉️ **AI Email Generator**
-- AI-assisted writing
-- Dynamic specialized templates
-- Automatic personalization by context
-- Intelligent correction and suggestions
-
-### 🚨 **SLA Incident Manager**
-- Automatic incident detection
-- Service Level Agreement control
-- Intelligent auto-assignment by expertise
-- Complete operational metrics dashboard
-
-### 🎨 **Modern Interface**
-- **Next.js 15** with App Router
-- **TailwindCSS** for responsive design
-- **TypeScript** complete for type safety
-- Professional and accessible user experience
+- [🎯 Características Principales](#-características-principales)
+- [🏗️ Arquitectura](#️-arquitectura)
+- [🛠️ Tecnologías](#️-tecnologías)
+- [📦 Instalación](#-instalación)
+- [🔧 Configuración](#-configuración)
+- [🚀 Demo Rápido](#-demo-rápido)
+- [📚 Módulos del Sistema](#-módulos-del-sistema)
+- [🔌 APIs Disponibles](#-apis-disponibles)
+- [👥 Usuarios de Prueba](#-usuarios-de-prueba)
+- [📊 Dashboard y Monitoreo](#-dashboard-y-monitoreo)
+- [🚀 Despliegue](#-despliegue)
+- [🔧 Desarrollo](#-desarrollo)
+- [🐛 Solución de Problemas](#-solución-de-problemas)
+- [📈 Rendimiento](#-rendimiento)
+- [🤝 Contribución](#-contribución)
+- [📄 Licencia](#-licencia)
 
 ---
 
-## 🏗️ Architecture
+## 🎯 Características Principales
+
+### 🤖 **IA Avanzada Multi-proveedor**
+- **OpenAI GPT-4** + **Anthropic Claude** con fallback automático
+- Procesamiento de lenguaje natural en español
+- Contexto notarial especializado
+- Model Context Protocol (MCP) para herramientas inteligentes
+
+### 📚 **Base de Conocimiento Inteligente**
+- Búsqueda semántica con RAG (Retrieval-Augmented Generation)
+- Procesamiento de documentos: PDF, DOCX, MD, TXT
+- Búsqueda por similitud vectorial (lista para producción)
+- Embeddings de alta calidad (text-embedding-3-large)
+
+### 👥 **Localizador de Personas**
+- Calendario inteligente de disponibilidad
+- NLP avanzado para consultas naturales
+- Directorio completo de empleados con roles y especialidades
+- Actualización en tiempo real de horarios
+
+### 📡 **Comunicaciones Multicanal**
+- **SMS & Voz**: API Twilio completamente integrada (lista para producción)
+- **Email**: API SendGrid completamente integrada con plantillas
+- **Telegram**: Integración completa de Bot API con webhooks
+- **n8n**: Integración real HTTP de workflows con autenticación
+
+### ✉️ **Generador de Emails con IA**
+- Redacción asistida por IA
+- Plantillas dinámicas especializadas
+- Personalización automática por contexto
+- Corrección inteligente y sugerencias
+
+### 🚨 **Gestor de Incidencias SLA**
+- Detección automática de incidentes
+- Control de Service Level Agreements
+- Auto-asignación inteligente por expertise
+- Dashboard completo de métricas operativas
+
+### 🎨 **Interfaz Moderna**
+- **Next.js 15** con App Router
+- **TailwindCSS** para diseño responsive
+- **TypeScript** completo para seguridad de tipos
+- Experiencia de usuario profesional y accesible
+
+---
+
+## 🏗️ Arquitectura
 
 ```mermaid
 graph TB
-    A[Next.js 15 Frontend] --> B[API Routes]
-    B --> C[Authentication<br/>NextAuth.js]
-    B --> D[AI Chat<br/>OpenAI + Claude]
-    B --> E[MCP Server<br/>Tools Framework]
-    B --> F[MongoDB<br/>Document Store]
+    A[Frontend Next.js 15] --> B[Rutas API]
+    B --> C[Autenticación<br/>NextAuth.js]
+    B --> D[Chat IA<br/>OpenAI + Claude]
+    B --> E[Servidor MCP<br/>Framework de Herramientas]
+    B --> F[MongoDB<br/>Almacén de Documentos]
 
-    D --> G[LLM Service<br/>Multi-provider]
-    E --> H[Knowledge Base<br/>RAG + FAISS]
-    E --> I[People Locator<br/>NLP Engine]
-    E --> J[Communications<br/>Multi-channel]
-    E --> K[Incident Manager<br/>SLA Engine]
+    D --> G[Servicio LLM<br/>Multi-proveedor]
+    E --> H[Base de Conocimiento<br/>RAG + Vectores]
+    E --> I[Localizador de Personas<br/>Motor NLP]
+    E --> J[Comunicaciones<br/>Multicanal]
+    E --> K[Gestor de Incidencias<br/>Motor SLA]
 
-    H --> L[Vector DB<br/>Embeddings]
-    J --> M[Twilio<br/>SMS/Voice]
+    H --> L[BD Vectorial<br/>Embeddings]
+    J --> M[Twilio<br/>SMS/Voz]
     J --> N[SendGrid<br/>Email]
     J --> O[Telegram<br/>Bot]
     J --> P[n8n<br/>Workflows]
 ```
 
-### 🏛️ **Architectural Principles**
-- **Microservices**: Modular architecture by functionalities
-- **Type Safety**: Complete TypeScript throughout the application
-- **Security First**: Robust authentication and validations
-- **Scalability**: Design prepared for horizontal growth
-- **Performance**: Aggressive optimizations and intelligent caching
+### 🏛️ **Principios Arquitectónicos**
+- **Microservicios**: Arquitectura modular por funcionalidades
+- **Seguridad de Tipos**: TypeScript completo en toda la aplicación
+- **Seguridad Primero**: Autenticación robusta y validaciones
+- **Escalabilidad**: Diseño preparado para crecimiento horizontal
+- **Rendimiento**: Optimizaciones agresivas y caché inteligente
 
 ---
 
-## 🛠️ Technologies
+## 🛠️ Tecnologías
 
-### **Core Framework**
-- **Next.js 15** - React framework with App Router
-- **React 19** - Latest React with concurrent features
-- **TypeScript 5** - Type-safe development
-- **TailwindCSS 4** - Utility-first CSS framework
+### **Framework Core**
+- **Next.js 15** - Framework React con App Router
+- **React 19** - Última versión de React con características concurrentes
+- **TypeScript 5** - Desarrollo con seguridad de tipos
+- **TailwindCSS 4** - Framework CSS utility-first
 
-### **Backend & Database**
-- **MongoDB 7** - Document database with optimized indexes
-- **NextAuth.js 4** - Authentication framework
-- **Zod** - Schema validation
-- **Zustand** - State management
+### **Backend y Base de Datos**
+- **MongoDB 7** - Base de datos documental con índices optimizados
+- **NextAuth.js 4** - Framework de autenticación
+- **Zod** - Validación de esquemas
+- **Zustand** - Gestión de estado
 
-### **AI & Machine Learning**
-- **OpenAI GPT-4** - Primary LLM provider
-- **Anthropic Claude** - Fallback LLM provider
-- **FAISS** - Vector similarity search
+### **IA y Machine Learning**
+- **OpenAI GPT-4** - Proveedor LLM primario
+- **Anthropic Claude** - Proveedor LLM de respaldo
+- **FAISS** - Búsqueda por similitud vectorial
 - **MCP SDK** - Model Context Protocol
 
-### **Communications**
-- **Twilio** - SMS and voice communications
-- **SendGrid** - Professional email delivery
-- **Telegram Bot API** - Automated messaging
-- **n8n** - Workflow automation platform
+### **Comunicaciones**
+- **Twilio** - Comunicaciones SMS y voz
+- **SendGrid** - Entrega profesional de emails
+- **Telegram Bot API** - Mensajería automatizada
+- **n8n** - Plataforma de automatización de workflows
 
-### **Document Processing**
-- **pdf-parse** - PDF text extraction
-- **mammoth** - DOCX document processing
-- **markdown-it** - Markdown parsing
+### **Procesamiento de Documentos**
+- **pdf-parse** - Extracción de texto PDF
+- **mammoth** - Procesamiento de documentos DOCX
+- **markdown-it** - Procesamiento de Markdown
 
 ---
 
-## 📦 Installation
+## 📦 Instalación
 
-### **Prerequisites**
-- **Node.js** 18.0 or higher
-- **npm** 8.0 or higher
-- **MongoDB** 5.0 or higher (local or Atlas)
-- **Git** for version control
+### **Prerrequisitos**
+- **Node.js** 18.0 o superior
+- **npm** 8.0 o superior
+- **MongoDB** 5.0 o superior (local o Atlas)
+- **Git** para control de versiones
 
-### **Quick Installation**
+### **Instalación Rápida**
 
 ```bash
-# 1. Clone the repository
+# 1. Clonar el repositorio
 git clone <repository-url>
 cd ia-notarial-system
 
-# 2. Install dependencies
+# 2. Instalar dependencias
 npm install
 
-# 3. Configure environment variables
+# 3. Configurar variables de entorno
 cp .env.example .env.local
 
-# 4. Initialize database
+# 4. Inicializar base de datos
 npm run init-db
 
-# 5. Start the server
+# 5. Iniciar el servidor
 npm run dev
 ```
 
-### **Verification**
+### **Verificación**
 ```bash
-# Verify installation
+# Verificar instalación
 npm run build
 npm run lint
 ```
 
 ---
 
-## 🔧 Configuration
+## 🔧 Configuración
 
-### **Required Variables**
+### **Variables Obligatorias**
 
-Create a `.env.local` file in the project root:
+Crea un archivo `.env.local` en la raíz del proyecto:
 
 ```env
 # ===========================================
-# DATABASE (REQUIRED)
+# BASE DE DATOS (OBLIGATORIO)
 # ===========================================
 MONGODB_URI=mongodb://localhost:27017/ia_notarial
 MONGODB_DB=ia_notarial
 
 # ===========================================
-# AUTHENTICATION (REQUIRED)
+# AUTENTICACIÓN (OBLIGATORIO)
 # ===========================================
-NEXTAUTH_SECRET=your-very-secure-secret-key-here-min-32-characters
+NEXTAUTH_SECRET=tu-clave-secreta-muy-segura-aqui-min-32-caracteres
 NEXTAUTH_URL=http://localhost:3000
 
 # ===========================================
-# AI APIs (AT LEAST ONE REQUIRED)
+# APIs DE IA (OBLIGATORIO AL MENOS UNA)
 # ===========================================
-OPENAI_API_KEY=sk-your-openai-key-here
-ANTHROPIC_API_KEY=sk-ant-your-anthropic-key-here
+OPENAI_API_KEY=sk-tu-clave-openai-aqui
+ANTHROPIC_API_KEY=sk-ant-tu-clave-anthropic-aqui
 
 # ===========================================
-# COMMUNICATIONS (OPTIONAL)
+# COMUNICACIONES (OPCIONAL)
 # ===========================================
-TWILIO_ACCOUNT_SID=your-twilio-account-sid-here
-TWILIO_AUTH_TOKEN=your-twilio-auth-token-here
+TWILIO_ACCOUNT_SID=tu-twilio-account-sid-aqui
+TWILIO_AUTH_TOKEN=tu-twilio-auth-token-aqui
 TWILIO_PHONE_NUMBER=+34123456789
-SENDGRID_API_KEY=SG.your-sendgrid-api-key-here
-TELEGRAM_BOT_TOKEN=1234567890:your-telegram-bot-token-here
+SENDGRID_API_KEY=SG.tu-sendgrid-api-key-aqui
+TELEGRAM_BOT_TOKEN=1234567890:tu-telegram-bot-token-aqui
 
 # ===========================================
-# ADDITIONAL CONFIGURATION (OPTIONAL)
+# CONFIGURACIÓN ADICIONAL (OPCIONAL)
 # ===========================================
 NODE_ENV=development
 PORT=3000
 ```
 
-### **Production Configuration**
+### **Configuración de Producción**
 
 ```env
 NODE_ENV=production
-NEXTAUTH_URL=https://your-domain.com
-MONGODB_URI=mongodb+srv://user:password@cluster.mongodb.net/db
-REDIS_URL=redis://your-redis-url:6379
+NEXTAUTH_URL=https://tu-dominio.com
+MONGODB_URI=mongodb+srv://usuario:password@cluster.mongodb.net/db
+REDIS_URL=redis://tu-url-redis:6379
 ```
 
 ---
 
-## 🚀 Quick Demo
+## 🚀 Demo Rápido
 
-### **Start the System**
+### **Iniciar el Sistema**
 ```bash
 npm run dev
 ```
 
-Access `http://localhost:3000` and use the test credentials:
+Accede a `http://localhost:3000` y usa las credenciales de prueba:
 
-| Role | Email | Password | Permissions |
-|------|-------|----------|-------------|
-| **Admin** | `admin@notaria.com` | `admin123` | Full control |
-| **Official** | `oficial@notaria.com` | `oficial123` | Procedure management |
-| **Employee** | `empleado@notaria.com` | `empleado123` | Limited access |
+| Rol | Email | Contraseña | Permisos |
+|-----|-------|------------|----------|
+| **Admin** | `admin@notaria.com` | `admin123` | Control total |
+| **Oficial** | `oficial@notaria.com` | `oficial123` | Gestión de procedimientos |
+| **Empleado** | `empleado@notaria.com` | `empleado123` | Acceso limitado |
 
-### **Recommended Test Cases**
+### **Casos de Prueba Recomendados**
 
-#### 🤖 **AI Chat with Notarial Context**
+#### 🤖 **Chat IA con Contexto Notarial**
 ```
-• "How do I make an authorized copy?"
-• "What is an apostille and when is it needed?"
-• "What are the requirements for online submissions?"
-• "What documents do I need for a property sale?"
+• "¿Cómo hago una copia autorizada?"
+• "¿Qué es una apostilla y cuándo se necesita?"
+• "¿Cuáles son los requisitos para presentaciones en línea?"
+• "¿Qué documentos necesito para vender una propiedad?"
 ```
 
-#### 📚 **Knowledge Base**
+#### 📚 **Base de Conocimiento**
 - URL: `http://localhost:3000/knowledge-base`
-- Functions: Upload documents, semantic search, statistics
-- Test: Upload a document and search for specific content
+- Funciones: Subir documentos, búsqueda semántica, estadísticas
+- Prueba: Sube un documento y busca contenido específico
 
-#### 👥 **People Locator**
+#### 👥 **Localizador de Personas**
 - URL: `http://localhost:3000/people-locator`
-- NLP Tests: "I need someone available tomorrow afternoon"
-- Tests: "Find official for urgent appointment"
+- Pruebas NLP: "Necesito alguien disponible mañana por la tarde"
+- Pruebas: "Buscar oficial para cita urgente"
 
-#### 📡 **Multi-Channel Communications**
+#### 📡 **Comunicaciones Multicanal**
 - URL: `http://localhost:3000/communications`
-- Test: Send test message (requires API configuration)
+- Prueba: Enviar mensaje de prueba (requiere configuración de API)
 
 ---
 
-## 📚 System Modules
+## 📚 Módulos del Sistema
 
-### **1. 🤖 Advanced AI Chat**
+### **1. 🤖 Chat IA Avanzado**
 - **Endpoint**: `/api/chat`
-- **Functionality**: Intelligent conversations with notarial context
-- **Features**:
-  - Natural language processing in Spanish
-  - MCP tools integration
-  - Persistent conversation history
-  - Contextual and precise responses
+- **Funcionalidad**: Conversaciones inteligentes con contexto notarial
+- **Características**:
+  - Procesamiento de lenguaje natural en español
+  - Integración de herramientas MCP
+  - Historial de conversación persistente
+  - Respuestas contextuales y precisas
 
-### **2. 📚 Knowledge Base**
+### **2. 📚 Base de Conocimiento**
 - **Endpoints**: `/api/knowledge-base/*`
-- **Functionality**: Intelligent document management
-- **Features**:
-  - Multi-format processing (PDF, DOCX, MD, TXT)
-  - Semantic search with FAISS
-  - High-quality embeddings
-  - RAG for contextual responses
+- **Funcionalidad**: Gestión inteligente de documentos
+- **Características**:
+  - Procesamiento multi-formato (PDF, DOCX, MD, TXT)
+  - Búsqueda semántica con FAISS
+  - Embeddings de alta calidad
+  - RAG para respuestas contextuales
 
-### **3. 👥 People Locator**
+### **3. 👥 Localizador de Personas**
 - **Endpoints**: `/api/availability/*`
-- **Functionality**: Employee availability management
-- **Features**:
-  - Real-time intelligent calendar
-  - NLP for natural queries
-  - Complete directory with specialties
-  - Automatic schedule updates
+- **Funcionalidad**: Gestión de disponibilidad de empleados
+- **Características**:
+  - Calendario inteligente en tiempo real
+  - NLP para consultas naturales
+  - Directorio completo con especialidades
+  - Actualizaciones automáticas de horarios
 
-### **4. 📡 Multi-Channel Communications**
+### **4. 📡 Comunicaciones Multicanal**
 - **Endpoints**: `/api/communications/*`
-- **Functionality**: Automated multi-channel sending
-- **Features**:
-  - SMS, Email, Voice, Telegram
-  - Integrated n8n workflows
-  - Automatic orchestration by channel
-  - Delivery analytics
+- **Funcionalidad**: Envío automatizado multicanal
+- **Características**:
+  - SMS, Email, Voz, Telegram
+  - Workflows n8n integrados
+  - Orquestación automática por canal
+  - Análisis de entregas
 
-### **5. ✉️ Email Generator**
+### **5. ✉️ Generador de Emails**
 - **Endpoints**: `/api/email-generator/*`
-- **Functionality**: AI-assisted writing
-- **Features**:
-  - Dynamic notarial templates
-  - Automatic personalization
-  - Intelligent correction
-  - Direct integration with sending
+- **Funcionalidad**: Redacción asistida por IA
+- **Características**:
+  - Plantillas dinámicas notariales
+  - Personalización automática
+  - Corrección inteligente
+  - Integración directa con envío
 
-### **6. 🚨 Incident Manager**
+### **6. 🚨 Gestor de Incidencias**
 - **Endpoints**: `/api/incidents/*`
-- **Functionality**: Automatic SLA management
-- **Features**:
-  - AI incident detection
-  - Auto-assignment by expertise
-  - Resolution time control
-  - Operational metrics dashboard
+- **Funcionalidad**: Gestión automática de SLA
+- **Características**:
+  - Detección de incidentes con IA
+  - Auto-asignación por expertise
+  - Control de tiempo de resolución
+  - Dashboard de métricas operativas
 
 ---
 
-## 🔌 Available APIs
+## 🔌 APIs Disponibles
 
-### **Core APIs**
+### **APIs Core**
 
-| Endpoint | Method | Description | Status |
+| Endpoint | Método | Descripción | Estado |
 |----------|--------|-------------|--------|
-| `/api/chat` | POST | Conversational AI chat | ✅ |
-| `/api/auth/[...nextauth]` | GET/POST | NextAuth authentication | ✅ |
-| `/api/init` | POST | Initialize database | ✅ |
+| `/api/chat` | POST | Chat conversacional con IA | ✅ |
+| `/api/auth/[...nextauth]` | GET/POST | Autenticación NextAuth | ✅ |
+| `/api/init` | POST | Inicializar base de datos | ✅ |
 
-### **Knowledge Base**
-| Endpoint | Method | Description | Status |
+### **Base de Conocimiento**
+| Endpoint | Método | Descripción | Estado |
 |----------|--------|-------------|--------|
-| `/api/knowledge-base/stats` | GET | System statistics | ✅ |
-| `/api/knowledge-base/upload` | POST | Upload documents | ✅ |
-| `/api/knowledge-base/documents` | GET | List/search documents | ✅ |
+| `/api/knowledge-base/stats` | GET | Estadísticas del sistema | ✅ |
+| `/api/knowledge-base/upload` | POST | Subir documentos | ✅ |
+| `/api/knowledge-base/documents` | GET | Listar/buscar documentos | ✅ |
 
-### **People Locator**
-| Endpoint | Method | Description | Status |
+### **Localizador de Personas**
+| Endpoint | Método | Descripción | Estado |
 |----------|--------|-------------|--------|
-| `/api/availability/employees` | GET | Employee directory | ✅ |
-| `/api/availability/update` | POST | Update availability | ✅ |
+| `/api/availability/employees` | GET | Directorio de empleados | ✅ |
+| `/api/availability/update` | POST | Actualizar disponibilidad | ✅ |
 
-### **Communications**
-| Endpoint | Method | Description | Status |
+### **Comunicaciones**
+| Endpoint | Método | Descripción | Estado |
 |----------|--------|-------------|--------|
-| `/api/communications/send` | POST | Send communication | ✅ |
-| `/api/communications/workflows` | GET/POST | Manage n8n workflows | ✅ |
+| `/api/communications/send` | POST | Enviar comunicación | ✅ |
+| `/api/communications/workflows` | GET/POST | Gestionar workflows n8n | ✅ |
 
-### **Email Generator**
-| Endpoint | Method | Description | Status |
+### **Generador de Emails**
+| Endpoint | Método | Descripción | Estado |
 |----------|--------|-------------|--------|
-| `/api/email-generator/generate` | POST | Generate email | ✅ |
-| `/api/email-generator/templates` | GET | Get templates | ✅ |
-| `/api/email-generator/generate-from-template` | POST | Generate from template | ✅ |
+| `/api/email-generator/generate` | POST | Generar email | ✅ |
+| `/api/email-generator/templates` | GET | Obtener plantillas | ✅ |
+| `/api/email-generator/generate-from-template` | POST | Generar desde plantilla | ✅ |
 
-### **Incident Manager**
-| Endpoint | Method | Description | Status |
+### **Gestor de Incidencias**
+| Endpoint | Método | Descripción | Estado |
 |----------|--------|-------------|--------|
-| `/api/incidents` | GET/POST | List/create incidents | ✅ |
-| `/api/incidents/stats` | GET | Incident statistics | ✅ |
-| `/api/incidents/[id]/status` | PUT | Update status | ✅ |
+| `/api/incidents` | GET/POST | Listar/crear incidencias | ✅ |
+| `/api/incidents/stats` | GET | Estadísticas de incidencias | ✅ |
+| `/api/incidents/[id]/status` | PUT | Actualizar estado | ✅ |
 
 ---
 
-## 👥 Test Users
+## 👥 Usuarios de Prueba
 
-The system includes pre-configured users for testing:
+El sistema incluye usuarios preconfigurados para pruebas:
 
-| Role | Email | Password | Permissions |
-|------|-------|----------|-------------|
-| **Admin** | `admin@notaria.com` | `admin123` | Full system control |
-| **Official** | `oficial@notaria.com` | `oficial123` | Procedure management |
-| **Employee** | `empleado@notaria.com` | `empleado123` | Limited access |
+| Rol | Email | Contraseña | Permisos |
+|-----|-------|------------|----------|
+| **Admin** | `admin@notaria.com` | `admin123` | Control total del sistema |
+| **Oficial** | `oficial@notaria.com` | `oficial123` | Gestión de procedimientos |
+| **Empleado** | `empleado@notaria.com` | `empleado123` | Acceso limitado |
 
 ---
 
-## 📊 Dashboard and Monitoring
+## 📊 Dashboard y Monitoreo
 
-### **Administration Panel**
-- **Access**: Requires administrator role
-- **Metrics**: System usage, AI performance, operational statistics
-- **Monitoring**: Real-time logs, system errors
-- **Analytics**: Detailed reports of all functionalities
+### **Panel de Administración**
+- **Acceso**: Requiere rol de administrador
+- **Métricas**: Uso del sistema, rendimiento de IA, estadísticas operativas
+- **Monitoreo**: Logs en tiempo real, errores del sistema
+- **Análisis**: Reportes detallados de todas las funcionalidades
 
-### **Useful Commands**
+### **Comandos Útiles**
 
 ```bash
-# View server logs
+# Ver logs del servidor
 npm run dev
 
-# Production build
+# Build de producción
 npm run build
 
-# Verify TypeScript types
+# Verificar tipos TypeScript
 npm run type-check
 
 # Linting
 npm run lint
 
-# Clear cache
+# Limpiar caché
 rm -rf .next && npm run dev
 ```
 
 ---
 
-## 🚀 Deployment
+## 🚀 Despliegue
 
-### **Production Requirements**
-- **Server**: VPS or cloud (AWS, Vercel, Railway)
-- **Database**: MongoDB Atlas recommended
-- **APIs**: Configure all production keys
-- **SSL**: HTTPS certificate mandatory
+### **Requisitos de Producción**
+- **Servidor**: VPS o cloud (AWS, Vercel, Railway)
+- **Base de Datos**: MongoDB Atlas recomendado
+- **APIs**: Configurar todas las claves de producción
+- **SSL**: Certificado HTTPS obligatorio
 
-### **Vercel Deployment**
+### **Despliegue en Vercel**
 
 ```bash
-# Install Vercel CLI
+# Instalar Vercel CLI
 npm i -g vercel
 
-# Deploy
+# Desplegar
 vercel
 
-# Configure environment variables in Vercel Dashboard
+# Configurar variables de entorno en Vercel Dashboard
 ```
 
-### **Docker Deployment**
+### **Despliegue con Docker**
 
 ```dockerfile
 FROM node:18-alpine
@@ -469,25 +463,25 @@ CMD ["npm", "start"]
 
 ---
 
-## 🔧 Development
+## 🔧 Desarrollo
 
-### **Project Structure**
+### **Estructura del Proyecto**
 ```
 ia-notarial-system/
 ├── src/
 │   ├── app/                 # Next.js App Router
-│   │   ├── api/            # API Routes
-│   │   ├── auth/           # Authentication pages
-│   │   └── [modules]/      # System modules
-│   ├── components/         # React components
-│   ├── lib/                # Utilities and services
-│   └── types/              # TypeScript definitions
-├── public/                 # Static assets
-├── data/                   # Test data
-└── [config-files]          # Configuration files
+│   │   ├── api/            # Rutas API
+│   │   ├── auth/           # Páginas de autenticación
+│   │   └── [modules]/      # Módulos del sistema
+│   ├── components/         # Componentes React
+│   ├── lib/                # Utilidades y servicios
+│   └── types/              # Definiciones TypeScript
+├── public/                 # Recursos estáticos
+├── data/                   # Datos de prueba
+└── [config-files]          # Archivos de configuración
 ```
 
-### **Available Scripts**
+### **Scripts Disponibles**
 ```json
 {
   "dev": "next dev",
@@ -498,126 +492,122 @@ ia-notarial-system/
 }
 ```
 
-### **Code Conventions**
-- **TypeScript**: Mandatory type safety
-- **ESLint**: Strict linting rules
-- **Prettier**: Automatic formatting
-- **Conventional Commits**: Semantic commits
+### **Convenciones de Código**
+- **TypeScript**: Seguridad de tipos obligatoria
+- **ESLint**: Reglas de linting estrictas
+- **Prettier**: Formateo automático
+- **Conventional Commits**: Commits semánticos
 
 ---
 
-## 🐛 Troubleshooting
+## 🐛 Solución de Problemas
 
-### **Common Issues**
+### **Problemas Comunes**
 
-#### **MongoDB Connection Error**
+#### **Error de Conexión MongoDB**
 ```bash
-# Verify MongoDB is running
+# Verificar que MongoDB esté ejecutándose
 sudo systemctl status mongod
 
-# Verify URI in .env.local
+# Verificar URI en .env.local
 MONGODB_URI=mongodb://localhost:27017/ia_notarial
 ```
 
-#### **AI APIs Error**
+#### **Error de APIs de IA**
 ```bash
-# Verify API keys
+# Verificar claves API
 echo $OPENAI_API_KEY
 echo $ANTHROPIC_API_KEY
 
-# Check usage limits with providers
+# Verificar límites de uso con proveedores
 ```
 
-#### **Authentication Error**
+#### **Error de Autenticación**
 ```bash
-# Re-initialize database
+# Re-inicializar base de datos
 npm run init-db
 
-# Verify NEXTAUTH_SECRET (minimum 32 characters)
+# Verificar NEXTAUTH_SECRET (mínimo 32 caracteres)
 ```
 
-#### **Dependencies Error**
+#### **Error de Dependencias**
 ```bash
-# Clean and reinstall
+# Limpiar y reinstalar
 rm -rf node_modules package-lock.json
 npm install
 ```
 
-### **Debugging**
+### **Depuración**
 ```bash
-# Development mode with detailed logs
+# Modo desarrollo con logs detallados
 DEBUG=* npm run dev
 
-# Verify build
+# Verificar build
 npm run build
 ```
 
 ---
 
-## 📈 Performance
+## 📈 Rendimiento
 
-### **Performance Metrics**
-- **API Latency**: < 200ms average
-- **AI Response Time**: < 2s for complex queries
-- **Uptime**: 99.9% in production
-- **Throughput**: 1000+ requests/minute
+### **Métricas de Rendimiento**
+- **Latencia API**: < 200ms promedio
+- **Tiempo de Respuesta IA**: < 2s para consultas complejas
+- **Tiempo de Actividad**: 99.9% en producción
+- **Rendimiento**: 1000+ solicitudes/minuto
 
-### **Implemented Optimizations**
-- **Caching**: Redis for sessions and frequent data
-- **CDN**: Optimized static assets
-- **Database**: Optimized indexes and efficient queries
-- **Bundle**: Automatic code splitting with Next.js
-
----
-
-## 🤝 Contributing
-
-### **Contribution Process**
-1. Fork the project
-2. Create feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open Pull Request
-
-### **Code Standards**
-- TypeScript mandatory
-- Tests for new functionalities
-- Updated documentation
-- Linting passing
+### **Optimizaciones Implementadas**
+- **Caché**: Redis para sesiones y datos frecuentes
+- **CDN**: Recursos estáticos optimizados
+- **Base de Datos**: Índices optimizados y consultas eficientes
+- **Bundle**: División automática de código con Next.js
 
 ---
 
-## 📄 License
+## 🤝 Contribución
 
-### ⚠️ **PRIVATE LICENSE - RESTRICTED USE**
+### **Proceso de Contribución**
+1. Fork del proyecto
+2. Crear rama de funcionalidad (`git checkout -b feature/AmazingFeature`)
+3. Commit de cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abrir Pull Request
 
-**This project is under a PRIVATE license and is NOT open source.**
+### **Estándares de Código**
+- TypeScript obligatorio
+- Tests para nuevas funcionalidades
+- Documentación actualizada
+- Linting aprobado
 
-**You CANNOT use, copy, modify, distribute, or deploy this code without explicit written permission from the owner: [Mancasvel](https://github.com/Mancasvel)**
+---
 
-#### Usage Restrictions:
-- ❌ **No commercial use** without permission
-- ❌ **No redistribution** of code or binaries
-- ❌ **No modification** without permission
-- ❌ **No deployment** to production without permission
-- ❌ **No sharing** with third parties without permission
+## 📄 Licencia
 
-#### Contact for Permissions:
+### ⚠️ **LICENCIA PRIVADA - USO RESTRINGIDO**
+
+**Este proyecto está bajo una licencia PRIVADA y NO es código abierto.**
+
+**NO puede usar, copiar, modificar, distribuir o desplegar este código sin permiso escrito explícito del propietario: [Mancasvel](https://github.com/Mancasvel)**
+
+#### Restricciones de Uso:
+- ❌ **Sin uso comercial** sin permiso
+- ❌ **Sin redistribución** de código o binarios
+- ❌ **Sin modificación** sin permiso
+- ❌ **Sin despliegue** a producción sin permiso
+- ❌ **Sin compartir** con terceros sin permiso
+
+#### Contacto para Permisos:
 - **GitHub**: [@Mancasvel](https://github.com/Mancasvel)
-- **Email**: Contact through GitHub for licensing inquiries
+- **Email**: Contactar por GitHub para consultas de licencia
 
-**Violation of these terms may result in legal action.**
-
----
-
-<div align="center">
-
-**🚀 System developed with advanced AI - 100% production-ready with all APIs fully integrated**
+**La violación de estos términos puede resultar en acciones legales.**
 
 ---
 
-**Need help?** Check the [complete documentation](./README_SETUP.md) or open an issue.
+**🚀 Sistema desarrollado con IA avanzada - 100% listo para producción con todas las APIs completamente integradas**
 
-**⭐ If you like the project, give it a star!**
+---
 
-</div>
+**¿Necesitas ayuda?** Revisa la [documentación completa](./README_SETUP.md) o abre un issue.
+
+**⭐ Si te gusta el proyecto, ¡dale una estrella!**
