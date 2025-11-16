@@ -29,7 +29,7 @@ function getAnthropic(): Anthropic {
   return anthropic
 }
 
-export type LLMProvider = 'openai' | 'anthropic' | 'llama'
+export type LLMProvider = 'openai' | 'anthropic'
 
 export interface LLMConfig {
   provider: LLMProvider
@@ -59,8 +59,6 @@ export class LLMService {
           return await this.callOpenAI(messages, config)
         case 'anthropic':
           return await this.callAnthropic(messages, config)
-        case 'llama':
-          return await this.callLlama(messages, config)
         default:
           throw new Error(`Proveedor LLM no soportado: ${config.provider}`)
       }
@@ -118,14 +116,6 @@ export class LLMService {
     return response.content[0]?.type === 'text' ? response.content[0].text : ''
   }
 
-  private async callLlama(
-    messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
-    config: LLMConfig
-  ): Promise<string> {
-    // Implementación placeholder para Llama auto-hospedado
-    // En producción, esto se conectaría a una instancia de Ollama o similar
-    throw new Error('Llama auto-hospedado no implementado aún')
-  }
 
   // Método para generar embeddings (para RAG)
   async generateEmbedding(text: string, provider: LLMProvider = 'openai'): Promise<number[]> {
