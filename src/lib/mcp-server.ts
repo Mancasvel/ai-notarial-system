@@ -61,6 +61,16 @@ export const mcpTools = [
       document_id: z.string().optional().describe('ID del documento relacionado'),
       client_id: z.string().optional().describe('ID del cliente relacionado')
     }),
+  },
+  {
+    name: 'update_incident_status',
+    description: 'Actualizar el estado de una incidencia existente',
+    inputSchema: z.object({
+      incident_id: z.string().describe('ID de la incidencia a actualizar'),
+      status: z.enum(['open', 'in_progress', 'resolved', 'closed', 'escalated']).describe('Nuevo estado de la incidencia'),
+      notes: z.string().optional().describe('Notas adicionales sobre la actualización'),
+      assigned_to: z.string().optional().describe('ID del usuario asignado (opcional)')
+    }),
   }
 ]
 
@@ -87,6 +97,8 @@ export class MCPServer {
           return await this.getEmployeeDirectory(parameters)
         case 'create_incident':
           return await this.createIncident(parameters)
+        case 'update_incident_status':
+          return await this.updateIncidentStatus(parameters)
         default:
           throw new Error(`Herramienta MCP no encontrada: ${toolName}`)
       }
@@ -297,6 +309,65 @@ export class MCPServer {
       incident_id: result.insertedId.toString(),
       status: 'created',
       message: 'Incidencia creada exitosamente'
+    }
+  }
+
+  private async updateIncidentStatus(params: any) {
+    const { db } = await connectToDatabase()
+
+    const { ObjectId } = require('mongodb')
+
+    // Validar que el incident_id sea válido
+    if (!ObjectId.isValid(params.incident_id)) {
+      return {
+        error: 'ID de incidencia no válido',
+        success: false
+      }
+    }
+
+    // Preparar la actualización
+    const updateData: any = {
+      status: params.status,
+      updated_at: new Date()
+    }
+
+    if (params.assigned_to) {
+      updateData.assigned_to = params.assigned_to
+    }
+
+    // Agregar acción a actions_taken
+    const action = {
+      timestamp: new Date(),
+      user_id: 'system',
+      action: 'status_updated',
+      notes: params.notes || `Estado actualizado a ${params.status}`,
+      old_status: null, // Se actualizará después
+      new_status: params.status
+    }
+
+    // Actualizar la incidencia
+    const result = await db.collection('incidents').updateOne(
+      { _id: new ObjectId(params.incident_id) },
+      {
+        $set: updateData,
+        $push: { actions_taken: action }
+      } as any
+    )
+
+    if (result.matchedCount === 0) {
+      return {
+        error: 'Incidencia no encontrada',
+        success: false,
+        incident_id: params.incident_id
+      }
+    }
+
+    return {
+      incident_id: params.incident_id,
+      status: params.status,
+      success: true,
+      message: `Estado de incidencia actualizado a ${params.status}`,
+      assigned_to: params.assigned_to || null
     }
   }
 }
