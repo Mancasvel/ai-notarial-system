@@ -1,4 +1,5 @@
 // Servicio de comunicaciones con SendGrid (emails)
+import sgMail from '@sendgrid/mail'
 
 export interface SendGridConfig {
   apiKey: string
@@ -62,41 +63,36 @@ export class SendGridService {
     }
 
     try {
-      // Simulación de envío de email
-      console.log(`Email simulado a ${Array.isArray(email.to) ? email.to.join(', ') : email.to}`)
-      console.log(`Asunto: ${email.subject}`)
-      console.log(`Contenido: ${email.html.substring(0, 100)}...`)
+      sgMail.setApiKey(this.config!.apiKey)
 
-      // En producción, usaríamos la API real de SendGrid
-      // const sgMail = require('@sendgrid/mail')
-      // sgMail.setApiKey(this.config!.apiKey)
+      const msg = {
+        to: email.to,
+        from: {
+          email: this.config!.fromEmail,
+          name: this.config!.fromName
+        },
+        subject: email.subject,
+        html: email.html,
+        text: email.text,
+        cc: email.cc,
+        bcc: email.bcc,
+        replyTo: email.replyTo,
+        attachments: email.attachments,
+        templateId: email.templateId,
+        dynamicTemplateData: email.dynamicTemplateData,
+        trackingSettings: email.tracking ? {
+          openTracking: { enable: email.tracking.open },
+          clickTracking: { enable: email.tracking.click }
+        } : undefined
+      }
 
-      // const msg = {
-      //   to: email.to,
-      //   from: {
-      //     email: this.config!.fromEmail,
-      //     name: this.config!.fromName
-      //   },
-      //   subject: email.subject,
-      //   html: email.html,
-      //   text: email.text,
-      //   cc: email.cc,
-      //   bcc: email.bcc,
-      //   replyTo: email.replyTo,
-      //   attachments: email.attachments,
-      //   templateId: email.templateId,
-      //   dynamicTemplateData: email.dynamicTemplateData,
-      //   trackingSettings: email.tracking ? {
-      //     openTracking: { enable: email.tracking.open },
-      //     clickTracking: { enable: email.tracking.click }
-      //   } : undefined
-      // }
+      const result = await sgMail.send(msg)
 
-      // const result = await sgMail.send(msg)
+      console.log(`Email enviado a ${Array.isArray(email.to) ? email.to.join(', ') : email.to}, MessageId: ${result[0]?.headers?.['x-message-id']}`)
 
       return {
         success: true,
-        messageId: `simulated_email_${Date.now()}`
+        messageId: result[0]?.headers?.['x-message-id'] || `email_${Date.now()}`
       }
     } catch (error) {
       console.error('Error sending email:', error)
@@ -150,17 +146,17 @@ export class SendGridService {
     }
 
     try {
-      // Simulación de consulta de estado
-      const statuses = ['delivered', 'opened', 'clicked']
-      const randomStatus = statuses[Math.floor(Math.random() * statuses.length)]
+      // SendGrid no tiene una API directa para consultar estado de emails individuales
+      // En producción, se usaría webhooks para recibir actualizaciones de estado
+      // Por ahora, devolvemos estado desconocido con nota
+      console.log(`Consulta de estado para MessageId: ${messageId} - SendGrid requiere configuración de webhooks`)
 
       return {
-        status: randomStatus as any,
-        deliveredAt: new Date(),
-        openedAt: randomStatus !== 'delivered' ? new Date() : undefined,
-        clickedAt: randomStatus === 'clicked' ? new Date() : undefined
+        status: 'unknown',
+        error: 'SendGrid status tracking requires webhook configuration'
       }
     } catch (error) {
+      console.error('Error getting email status:', error)
       return {
         status: 'unknown',
         error: error instanceof Error ? error.message : 'Error desconocido'
